@@ -4,5 +4,17 @@
     "firecrawl",
     "posthog",
     "knesset"
-  ]
+  ],
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"Текущее время у пользователя (Израиль): $(TZ=Asia/Jerusalem LC_TIME=C date '+%A %Y-%m-%d %H:%M')\""
+          }
+        ]
+      }
+    ]
+  }
 }
