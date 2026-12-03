@@ -30,6 +30,7 @@ LINKS = {
     "yatush_video": "https://youtu.be/szdhU_tVtHA",
     "arms_video": "https://akurgana-ctrl.github.io/project-2/video/arms-smuggling/",
     "police_carousel": "https://www.instagram.com/p/DgcuFVsjXw-/",
+    "position_five_year": "https://raw.githubusercontent.com/akurgana-ctrl/project-2/newsletter-template/newsletter/docs/position-five-year-plan.pdf",
     "position_judiciary": "https://raw.githubusercontent.com/akurgana-ctrl/project-2/newsletter-template/newsletter/docs/position-judiciary.pdf",
     "position_media": "https://raw.githubusercontent.com/akurgana-ctrl/project-2/newsletter-template/newsletter/docs/position-media.pdf",
     "andrey_page": "https://activism.mashma.net/andrei-x",
