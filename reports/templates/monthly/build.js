@@ -1,5 +1,5 @@
 // Monthly one-pager: node reports/templates/monthly/build.js <data.json> <out.pdf>
-// Layout (RTL, 1920x1080): 01 activity counts + status lines | 02 events of the month | 03 finance charts.
+// Layout (RTL, 1920x1080): 01 strip of activity counts + status chips; below: 02 highlights | 03 finance | 04 next month.
 // data.json schema: see reports/PROCESS.md section ה.
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -9,12 +9,14 @@ const esc = (x) => String(x ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const nf = (n) => Number(n).toLocaleString('en-US');
 const D = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 
-const counts = D.counts.map((c) => `        <div class="c${c.hl ? ' hl' : ''}"><p class="v">${esc(c.v)}</p><p class="l">${esc(c.l)}</p>${c.s ? `<p class="s">${esc(c.s)}</p>` : ''}</div>`).join('\n');
-const status = (D.status || []).map((s) => `        <p class="st"><b class="${s.done ? 'done' : ''}">${esc(s.tag)}</b>${esc(s.t)}</p>`).join('\n');
-const events = D.events.map((e) => `        <div class="e${e.win ? ' win' : ''}"><p class="dt">${esc(e.date)}</p><div><p class="t">${esc(e.t)}</p>${e.d ? `<p class="d">${esc(e.d)}</p>` : ''}</div></div>`).join('\n');
+const counts = D.counts.map((c) => `      <div class="c${c.hl ? ' hl' : ''}"><p class="v">${esc(c.v)}</p><p class="l">${esc(c.l)}</p>${c.s ? `<p class="s">${esc(c.s)}</p>` : ''}</div>`).join('\n');
+const status = (D.status || []).map((s) => `      <p class="st"><b class="${s.gold ? 'g' : ''}">${esc(s.tag)}</b>${esc(s.t)}</p>`).join('\n');
+const item = (cls) => (e) => `      <div class="${cls}${e.win ? ' win' : ''}"><div><p class="t">${esc(e.t)}</p>${e.d ? `<p class="d">${esc(e.d)}</p>` : ''}</div></div>`;
+const events = D.events.map(item('e')).join('\n');
+const next = (D.next || []).map(item('n')).join('\n');
 
 // Vertical bar chart, months right-to-left in reading order (oldest on the right).
-function bars(series, { w = 540, h = 140, prefix = '₪' } = {}) {
+function bars(series, { w = 500, h = 125, prefix = '₪' } = {}) {
   const max = Math.max(...series.map((s) => s.v));
   const n = series.length, gap = 18, bw = (w - gap * (n - 1)) / n, top = 30, base = h - 30;
   const g = series.map((s, i) => {
@@ -29,29 +31,18 @@ function bars(series, { w = 540, h = 140, prefix = '₪' } = {}) {
   }).join('');
   return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="Heebo"><line x1="0" x2="${w}" y1="${h - 30}" y2="${h - 30}" stroke="#DCD4C2"/>${g}</svg>`;
 }
-// Horizontal stacked bar for the active standing-order base by page.
-function stack(parts, w = 540) {
-  const tot = parts.reduce((a, p) => a + p.v, 0);
-  const cols = ['#C9A23A', '#E2C676', '#8DA2C7', '#C3CBDA'];
-  let x = w; const seg = [], leg = [];
-  parts.forEach((p, i) => {
-    const pw = (p.v / tot) * w; x -= pw;
-    seg.push(`<rect x="${x}" y="0" width="${pw}" height="22" fill="${cols[i % cols.length]}"/>`);
-    leg.push(`<span style="display:inline-flex;align-items:center;gap:6px;margin-left:14px"><i style="width:12px;height:12px;background:${cols[i % cols.length]};display:inline-block"></i>${esc(p.name)} ₪${nf(p.v)}</span>`);
-  });
-  return `<svg width="${w}" height="22" style="margin-top:10px">${seg.join('')}</svg><p class="sub" style="margin-top:8px">${leg.join('')}</p>`;
-}
 const F = D.finance;
 const fin = [
   `<div class="chart"><h4>תרומות חד-פעמיות<span>${esc(F.onetimeNote || '')}</span></h4>${bars(F.onetime)}</div>`,
   `<div class="chart"><h4>הו״ק חדשות (₪ לחודש)<span>${esc(F.recurringNote || '')}</span></h4>${bars(F.recurring)}</div>`,
-  `<div class="base"><div class="top"><p>בסיס הו״ק פעיל</p><p class="v">₪${nf(F.base.v)}</p></div><p class="sub">${esc(F.base.sub)}</p>${stack(F.base.pages, 500)}</div>`,
+  `<div class="base"><p>בסיס הו״ק פעיל<span>${esc(F.base.sub)}</span></p><p class="v">₪${nf(F.base.v)}</p></div>`,
   F.notes ? `<p class="notes">${F.notes.map((n) => `<span>${esc(n)}</span>`).join('<br>')}</p>` : '',
 ].join('\n');
 
 const html = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8')
   .replaceAll('{{MONTH}}', esc(D.month)).replace('{{RANGE}}', esc(D.range || ''))
-  .replace('{{SOURCE}}', esc(D.source || ''))
+  .replace('{{NCOUNTS}}', String(D.counts.length)).replace('{{NSTATUS}}', String((D.status || []).length))
+  .replace('{{NEXTTITLE}}', esc(D.nextTitle || 'תוכניות לחודש הבא')).replace('{{NEXT}}', next)
   .replace('{{COUNTS}}', counts).replace('{{STATUS}}', status)
   .replace('{{EVENTS}}', events).replace('{{FINANCE}}', fin);
 (async () => {
@@ -62,8 +53,8 @@ const html = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8')
   await p.goto('file://' + tmp, { waitUntil: 'networkidle' });
   await p.evaluate(() => document.fonts.ready);
   const over = await p.evaluate(() => {
-    const foot = document.querySelector('.foot').getBoundingClientRect().top;
-    return [...document.querySelectorAll('.sec > *:last-child, .e:last-child, .fin > *:last-child')].some((e) => e.getBoundingClientRect().bottom > foot + 1);
+    const foot = 1080 - 24;
+    return [...document.querySelectorAll('.sec > *:last-child, .fin > *:last-child, .top')].some((e) => e.getBoundingClientRect().bottom > foot + 1);
   });
   await p.pdf({ path: outPath, width: '1920px', height: '1080px', printBackground: true, preferCSSPageSize: true });
   await b.close();
