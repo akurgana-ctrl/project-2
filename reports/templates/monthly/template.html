@@ -30,6 +30,7 @@ h2 i { font-style: normal; font-size: 38px; font-weight: 200; color: var(--gold)
 .c.hl .s { color: #C3CBDA; }
 .status { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .st { display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 19px; font-weight: 500; }
+.st a { color: var(--navy-2); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
 .st b { flex: none; font-size: 15px; font-weight: 800; padding: 4px 10px; background: var(--navy); color: #fff; }
 .st b.g { background: var(--gold); color: var(--navy); }
 .grid { flex: 1; display: grid; grid-template-columns: 1fr 560px 600px; padding: 18px 72px 0; min-height: 0; }
@@ -48,14 +49,18 @@ h2 i { font-style: normal; font-size: 38px; font-weight: 200; color: var(--gold)
 .n::before { content: ""; flex: none; width: 14px; height: 14px; border: 2px solid var(--gold); margin-top: 8px; }
 .n .t { font-size: 20px; font-weight: 700; line-height: 1.3; }
 .n .d { font-size: 17px; color: #C3CBDA; line-height: 1.3; }
-.fin { display: flex; flex-direction: column; gap: 12px; }
+.fin { display: flex; flex-direction: column; gap: 8px; }
 .chart h4 { font-size: 20px; font-weight: 700; display: flex; justify-content: space-between; }
 .chart h4 span { font-weight: 400; color: var(--muted); font-size: 17px; }
 .chart svg { display: block; margin-top: 2px; }
-.base { background: #fff; border-top: 4px solid var(--navy); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; }
+.base { background: #fff; border-top: 4px solid var(--navy); padding: 6px 16px; display: flex; justify-content: space-between; align-items: center; }
 .base p { font-size: 20px; font-weight: 700; }
 .base p span { display: block; font-size: 16px; font-weight: 400; color: var(--muted); }
-.base .v { font-size: 44px; font-weight: 800; color: var(--gold); letter-spacing: -1px; }
+.base .v { font-size: 38px; font-weight: 800; color: var(--gold); letter-spacing: -1px; }
+.alert { background: #FBEAEA; border-right: 6px solid #B42318; padding: 8px 14px; }
+.alert h5 { font-size: 20px; font-weight: 800; color: #B42318; margin-bottom: 4px; }
+.alert p { font-size: 16px; line-height: 1.3; }
+.alert p b { font-weight: 700; }
 .notes { font-size: 16px; color: var(--muted); line-height: 1.35; }
 </style>
 </head>
@@ -83,6 +88,7 @@ h2 i { font-style: normal; font-size: 38px; font-weight: 200; color: var(--gold)
       <h2><i>03</i>כספים</h2>
       <div class="fin">
 {{FINANCE}}
+{{ALERT}}
       </div>
     </section>
     <section class="sec next">
