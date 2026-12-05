@@ -54,7 +54,8 @@ const html = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8')
   await p.evaluate(() => document.fonts.ready);
   const over = await p.evaluate(() => {
     const foot = 1080 - 24;
-    return [...document.querySelectorAll('.sec > *:last-child, .fin > *:last-child, .top')].some((e) => e.getBoundingClientRect().bottom > foot + 1);
+    return [...document.querySelectorAll('.sec > *:last-child, .fin > *:last-child, .top')].some((e) => e.getBoundingClientRect().bottom > foot + 1)
+      || [...document.querySelectorAll('.st')].some((e) => { const r = e.getBoundingClientRect(); return r.left < 60 || r.right > 1860; });
   });
   await p.pdf({ path: outPath, width: '1920px', height: '1080px', printBackground: true, preferCSSPageSize: true });
   await b.close();
