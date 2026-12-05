@@ -11,10 +11,10 @@
 html, body { background: var(--paper); }
 body { font-family: 'Heebo', Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .page { width: 1920px; height: 1080px; direction: rtl; display: flex; flex-direction: column; overflow: hidden; }
-.band { height: 140px; flex: none; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 72px; position: relative; }
+.band { height: 120px; flex: none; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 72px; position: relative; }
 .band::after { content: ""; position: absolute; right: 0; left: 0; bottom: 0; height: 6px; background: var(--gold); }
 .band .org { font-size: 24px; font-weight: 700; color: var(--gold); letter-spacing: 3px; }
-.band h1 { font-size: 68px; font-weight: 900; line-height: 1; letter-spacing: -1px; }
+.band h1 { font-size: 60px; font-weight: 900; line-height: 1; letter-spacing: -1px; }
 .band h1 span { font-weight: 200; color: #D5DBE7; }
 .band .range { font-size: 26px; font-weight: 300; color: #D5DBE7; }
 h2 { font-size: 28px; font-weight: 800; padding-bottom: 8px; border-bottom: 4px solid var(--navy); margin-bottom: 14px; display: flex; align-items: baseline; gap: 12px; }
@@ -38,7 +38,7 @@ h2 i { font-style: normal; font-size: 38px; font-weight: 200; color: var(--gold)
 .sec:first-child { padding-right: 0; }
 .sec.next { border-left: none; background: var(--navy); color: #fff; padding: 14px 26px; margin-bottom: 14px; margin-right: 0; }
 .sec.next h2 { border-bottom-color: var(--gold); }
-.e { padding: 7px 0 7px 0; border-bottom: 1px solid var(--rule); display: flex; gap: 12px; }
+.e { padding: 4px 0; border-bottom: 1px solid var(--rule); display: flex; gap: 12px; }
 .e:last-child { border-bottom: none; }
 .e::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--gold); margin-top: 11px; }
 .e.win::before { content: "★"; width: auto; height: auto; background: none; color: var(--gold); font-size: 22px; margin-top: 0; }
@@ -57,10 +57,12 @@ h2 i { font-style: normal; font-size: 38px; font-weight: 200; color: var(--gold)
 .base p { font-size: 20px; font-weight: 700; }
 .base p span { display: block; font-size: 16px; font-weight: 400; color: var(--muted); }
 .base .v { font-size: 38px; font-weight: 800; color: var(--gold); letter-spacing: -1px; }
-.alert { background: #FBEAEA; border-right: 6px solid #B42318; padding: 8px 14px; }
+.alert { margin-top: auto; margin-bottom: 30px; background: #FBEAEA; border-right: 6px solid #B42318; padding: 8px 14px; }
 .alert h5 { font-size: 20px; font-weight: 800; color: #B42318; margin-bottom: 4px; }
 .alert p { font-size: 16px; line-height: 1.3; }
 .alert p b { font-weight: 700; }
+.alert p { margin-top: 3px; }
+.alert p i { font-style: normal; color: #1E3A6E; font-weight: 700; }
 .notes { font-size: 16px; color: var(--muted); line-height: 1.35; }
 </style>
 </head>
@@ -83,12 +85,12 @@ h2 i { font-style: normal; font-size: 38px; font-weight: 200; color: var(--gold)
     <section class="sec">
       <h2><i>02</i>אירועי החודש</h2>
 {{EVENTS}}
+{{ALERT}}
     </section>
     <section class="sec">
       <h2><i>03</i>כספים</h2>
       <div class="fin">
 {{FINANCE}}
-{{ALERT}}
       </div>
     </section>
     <section class="sec next">

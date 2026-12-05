@@ -13,11 +13,11 @@ const counts = D.counts.map((c) => `      <div class="c${c.hl ? ' hl' : ''}"><p 
 const status = (D.status || []).map((s) => `      <p class="st"><b class="${s.gold ? 'g' : ''}">${esc(s.tag)}</b>${s.href ? `<a href="${esc(s.href)}" target="_blank" rel="noopener">${esc(s.t)} ↗</a>` : esc(s.t)}</p>`).join('\n');
 const item = (cls) => (e) => `      <div class="${cls}${e.win ? ' win' : ''}"><div><p class="t">${esc(e.t)}</p>${e.d ? `<p class="d">${esc(e.d)}</p>` : ''}</div></div>`;
 const events = D.events.map(item('e')).join('\n');
-const alert = D.challenges ? `      <div class="alert"><h5>${esc(D.challenges.title || 'אתגרים')}</h5>${D.challenges.items.map((c) => `<p>${c.h ? `<b>${esc(c.h)}:</b> ` : ''}${esc(c.t)}</p>`).join('')}</div>` : '';
+const alert = D.challenges ? `      <div class="alert"><h5>${esc(D.challenges.title || 'אתגרים')}</h5>${D.challenges.items.map((c) => `<p>${c.h ? `<b>${esc(c.h)}:</b> ` : ''}${esc(c.t)}${c.fix ? ` <i>← ${esc(c.fix)}</i>` : ''}</p>`).join('')}</div>` : '';
 const next = (D.next || []).map(item('n')).join('\n');
 
 // Vertical bar chart, months right-to-left in reading order (oldest on the right).
-function bars(series, { w = 500, h = 102, prefix = '₪' } = {}) {
+function bars(series, { w = 500, h = 125, prefix = '₪' } = {}) {
   const max = Math.max(...series.map((s) => s.v));
   const n = series.length, gap = 18, bw = (w - gap * (n - 1)) / n, top = 30, base = h - 30;
   const g = series.map((s, i) => {
