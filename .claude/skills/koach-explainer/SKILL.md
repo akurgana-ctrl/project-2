@@ -19,7 +19,7 @@ description: סרטון הסבר מונפש (אנימציה שטוחה) של כ�
 
 - **ציור ורינדור:** הספרייה של `lemo-opuscar` (`sh .claude/skills/lemo-opuscar/scripts/setup.sh` ואז `… deps`). העמוד חושף `window.render(t)`, `DUR`, `EV`, `TEXTS`, `READY`. סטילס: `node core/render/still.mjs <proj> 1.5 9.6 --size 1080x1920`; וידאו: `node core/render/video.mjs <proj> --fps 30 --workers 4 --size 1080x1920 --out <proj>/out/video.mp4`; אירועים: `node core/render/events.mjs <proj> --size 1080x1920`.
 - **פונט:** Heebo 900/800 (קובץ TTF ב-`assets/fonts/`). השתמשו ב-`direction: rtl` על כל טקסט.
-- **הערכה (בתוך הדוגמה):** `ribbon` (כותרת על סרט באנר עם קצוות מקופלים וצל), `chip` (תווית גלולה), `person` (דמות-אייקון), `crowd` + `crowdLife` (קהל שקופץ פנימה ומתנדנד), `knesset` (בניין הכנסת שטוח), `passport`, `ballotBox`, `ballot`, `hand` (יד ענקית עם שרוול – אפשר לשים עליה תווית), `checkRow` (שורת רשימה עם סימן שאלה), מעבר פס אלכסוני (`WIPES`), כתוביות בכרטיס לבן עם מילת מפתח באדום.
+- **הערכה (בתוך הדוגמה):** `ribbon` (כותרת על סרט באנר עם קצוות מקופלים וצל), `chip` (תווית גלולה), `person` (דמות-אייקון), `crowd` + `crowdLife` (קהל שקופץ פנימה ומתנדנד), `knesset` (בניין הכנסת שטוח), `passport`, `ballotBox`, `ballot`, `hand` (יד ענקית עם שרוול – אפשר לשים עליה תווית), `checkRow` (שורת רשימה עם סימן שאלה), מעבר פס אלכסוני (`WIPES`), כתוביות בכרטיס לבן עם מילת מפתח באדום. בכתוביות אף פעם לא פסיק ולא נקודה בסוף שורה.
 
 ## 2. הפריים (1080×1920)
 
