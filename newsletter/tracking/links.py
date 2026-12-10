@@ -32,6 +32,8 @@ LINKS = {
     "police_carousel": "https://www.instagram.com/p/DgcuFVsjXw-/",
     "position_five_year": "https://raw.githubusercontent.com/akurgana-ctrl/project-2/newsletter-template/newsletter/docs/position-five-year-plan.pdf",
     "poll_unity": "https://activism.mashma.net/polls/unity-or-minority/",
+    "c14_shdula": "https://www.c14.co.il/article/1834421",
+    "conf_register": "https://wa.me/972542087211?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%99%D7%A8%D7%A9%D7%9D%20%D7%9C%D7%9B%D7%A0%D7%A1%20%D7%94%D7%90%D7%96%D7%A8%D7%97%20%D7%94%D7%97%D7%9E%D7%95%D7%A9%20%D7%91%D7%9B%D7%A0%D7%A1%D7%AA%20%D7%91-12.1.%20%D7%A9%D7%9D%20%D7%9E%D7%9C%D7%90%3A",
     "position_judiciary": "https://raw.githubusercontent.com/akurgana-ctrl/project-2/newsletter-template/newsletter/docs/position-judiciary.pdf",
     "position_media": "https://raw.githubusercontent.com/akurgana-ctrl/project-2/newsletter-template/newsletter/docs/position-media.pdf",
     "andrey_page": "https://activism.mashma.net/andrei-x",
