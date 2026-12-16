@@ -26,3 +26,4 @@ soffice --headless --convert-to pdf out.docx
 פריט ב-paragraphs שהוא `{"items": [...]}` הופך לרשימה מוזחת.
 לתאריך העברי: `https://www.hebcal.com/converter?cfg=json&gy=YYYY&gm=M&gd=D&g2h=1`.
 מכתבים עצמם לא נשמרים בריפו, כי הוא ציבורי.
+**תמיד לשלוח למשתמש גם PDF** (לקריאה) לצד ה-DOCX (לעריכה), בכל גרסה.
