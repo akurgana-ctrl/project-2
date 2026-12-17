@@ -29,6 +29,7 @@ LINKS = {
     "shalev_letter": "https://raw.githubusercontent.com/akurgana-ctrl/project-2/newsletter-template/newsletter/docs/letter-shalev-2026-11-17.pdf",
     "yatush_video": "https://youtu.be/szdhU_tVtHA",
     "arms_video": "https://akurgana-ctrl.github.io/project-2/video/arms-smuggling/",
+    "shdulat_haneshek_video": "https://akurgana-ctrl.github.io/project-2/video/shdulat-haneshek/",
     "police_carousel": "https://www.instagram.com/p/DgcuFVsjXw-/",
     "position_five_year": "https://raw.githubusercontent.com/akurgana-ctrl/project-2/newsletter-template/newsletter/docs/position-five-year-plan.pdf",
     "poll_unity": "https://activism.mashma.net/polls/unity-or-minority/",
