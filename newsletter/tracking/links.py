@@ -41,6 +41,7 @@ LINKS = {
     "conf_form": "https://forms.gle/9UpiybrvSGsc9FVAA",
     "moked": "https://action.mashma.net/moked",
     "moked_call": "tel:0733679000",
+    "moked_truma": "https://action.mashma.net/moked-truma",
     "shdulat_haneshek_video": "https://akurgana-ctrl.github.io/project-2/video/shdulat-haneshek/",
     "police_carousel": "https://www.instagram.com/p/DgcuFVsjXw-/",
     "position_five_year": "https://raw.githubusercontent.com/akurgana-ctrl/project-2/newsletter-template/newsletter/docs/position-five-year-plan.pdf",
